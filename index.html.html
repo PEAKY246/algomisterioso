@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chorprecha</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* Asegúrate de que el archivo se llame fondo.jpg y esté en la misma carpeta */
+      background: url("fondo.JPEG") no-repeat center center fixed;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      z-index: 0;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0);
+      backdrop-filter: blur(6px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 10px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 120px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background: #4CAF50;
+      color: white;
+      left: 40px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.15);
+      background: #45a049;
+    }
+
+    #noBtn {
+      background: #fa1616;
+      color: white;
+      right: 40px;
+    }
+
+    .message {
+      font-size: 24px;
+      color: #ff4d6d;
+      margin-top: 25px;
+      display: none;
+      animation: pop 0.6s ease forwards;
+    }
+
+    .love-letter {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      color: #00eeff;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .counter {
+      margin-top: 15px;
+      font-size: 16px;
+      color: #00ffff;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="card">
+    <h1>¿Eres la chica mas guapa del mundo?</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Chiiii</button>
+      <button id="noBtn">Nop</button>
+    </div>
+
+    <div class="message" id="message">Sabía que dirías que chiii TE QUIEROOO 😍</div>
+    <div class="love-letter" id="letter">
+      Desde que llegaste a mi vida todo es más bonito. 💕<br>
+      No sé qué pasará mañana, pero sí sé que quiero vivirlo contigo.
+      <div class="counter" id="counter"></div>
+    </div>
+  </div>
+<iframe
+  id="ytmusic"
+  width="0"
+  height="0"
+  src=""
+  frameborder="0"
+  allow="autoplay"
+></iframe>
+  <!-- Música romántica -->
+  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-ambient-110397.mp3"></audio>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const letter = document.getElementById("letter");
+    const counter = document.getElementById("counter");
+    const music = document.getElementById("music");
+
+    function moveNo() {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      // Solo se mueve dentro de la pantalla, nunca desaparece
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Solo se mueve cuando el cursor se acerca, no hace nada más
+    noBtn.addEventListener("mouseenter", moveNo);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function startCounter() {
+      const startDate = new Date("2025-11-25");
+
+      setInterval(() => {
+        const now = new Date();
+        const diff = now - startDate;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        counter.textContent = `Han pasado ${days} días desde que empezó todo 💘`;
+      }, 1000);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      letter.style.display = "block";
+      music.play().catch(() => {});
+
+      setInterval(createHeart, 200);
+      startCounter();
+    });
+  </script>
+</body>
+</html>
+
